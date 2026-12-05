@@ -46,9 +46,10 @@ grant update (username, display_name, avatar_url, bio)
 -- Comments can be created/edited/deleted only according to the existing ownership/staff RLS rules.
 grant insert, update, delete on table public.comments to authenticated;
 
--- Keep storage API permissions available; bucket/object policies decide which paths are accessible.
+-- Storage API grants; object policies restrict public reads and per-user/staff writes.
 grant usage on schema storage to anon, authenticated;
 grant select on table storage.buckets to anon, authenticated;
-grant select, insert, update, delete on table storage.objects to authenticated;
+grant select on table storage.objects to anon, authenticated;
+grant insert, update, delete on table storage.objects to authenticated;
 
 commit;
