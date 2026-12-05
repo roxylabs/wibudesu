@@ -11,7 +11,7 @@ export default async function SchedulePage() {
   let unavailable = !supabase;
   if (supabase) {
     const {data,error} = await supabase.from('schedules')
-      .select('id,airing_day,airing_time,anime:anime_id(id,title,slug,poster_url)')
+      .select('id,airing_day,airing_time,anime:anime!schedules_anime_id_fkey(id,title,slug,poster_url)')
       .order('airing_time');
     schedules = data || [];
     unavailable = Boolean(error);
