@@ -3,7 +3,8 @@ import SiteHeader from '@/components/site-header';
 
 export const metadata = {
   title: 'WIBUDESU — Your Anime, Your World',
-  description: 'Temukan dan tonton anime favoritmu di WIBUDESU.'
+  description: 'Temukan dan tonton anime favoritmu di WIBUDESU.',
+  applicationName: 'WIBUDESU',
 };
 
 export default function RootLayout({ children }) {
