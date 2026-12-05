@@ -44,7 +44,7 @@ export default function AnimeUploadForm(){
  }
 
  async function submit(event){
-  event.preventDefault();setBusy(true);setMessage('Memeriksa akses admin...');setMessageType('info');
+  event.preventDefault();const formElement=event.currentTarget;setBusy(true);setMessage('Memeriksa akses admin...');setMessageType('info');
   const form=new FormData(event.currentTarget);
   const supabase=createClient();
   try{
@@ -102,7 +102,7 @@ export default function AnimeUploadForm(){
    }
 
    setMessage('Anime berhasil ditambahkan ke katalog WIBUDESU.');setMessageType('success');
-   event.currentTarget.reset();setSelectedGenres([]);setPosterPreview('');
+   formElement.reset();setSelectedGenres([]);setPosterPreview('');
    router.refresh();
   }catch(error){
    setMessage(error.message||'Terjadi kesalahan saat menyimpan anime.');setMessageType('error');
