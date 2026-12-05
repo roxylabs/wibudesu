@@ -16,7 +16,7 @@ export default function AuthForm({ mode='login' }) {
     const supabase=createClient();
     if(!supabase){setMessage('Supabase belum dikonfigurasi. Tambahkan environment variables terlebih dahulu.');setBusy(false);return;}
     const result=isRegister
-      ? await supabase.auth.signUp({email,password,options:{data:{username:String(form.get('username')||'').trim(),display_name:String(form.get('username')||'').trim()}}})
+      ? await supabase.auth.signUp({email,password,options:{data:{username:String(form.get('username')||'').trim().toLowerCase(),display_name:String(form.get('username')||'').trim()}}})
       : await supabase.auth.signInWithPassword({email,password});
     if(result.error){setMessage(result.error.message);setBusy(false);return;}
     if(isRegister && !result.data.session){setMessage('Pendaftaran berhasil. Periksa email untuk konfirmasi akun sebelum masuk.');setBusy(false);return;}
