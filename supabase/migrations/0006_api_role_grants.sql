@@ -1,15 +1,14 @@
--- WIBUDESU migration 0006: explicit API role grants.
+-- WIBUDESU migration 0006: explicit API role grants and private profile access.
 -- Fixes PostgREST "permission denied for table ..." errors.
--- RLS policies from migrations 0001-0005 remain the authorization boundary.
--- Safe to run repeatedly.
+-- Existing RLS policies remain the authorization boundary for all other tables.
+-- Safe to run more than once.
 
 begin;
 
 grant usage on schema public to anon, authenticated;
 
--- Public catalog and profile reads (the existing RLS policies still filter rows).
+-- Public catalog reads. RLS still limits anime/episode rows to published content.
 grant select on table
-  public.profiles,
   public.anime,
   public.episodes,
   public.genres,
@@ -17,6 +16,15 @@ grant select on table
   public.comments,
   public.schedules
 to anon, authenticated;
+
+-- Profiles contain account metadata and are readable only by the signed-in owner.
+revoke all on table public.profiles from anon;
+grant select on table public.profiles to authenticated;
+drop policy if exists "Profiles are viewable by everyone" on public.profiles;
+drop policy if exists "Users read own profile" on public.profiles;
+create policy "Users read own profile"
+  on public.profiles for select to authenticated
+  using ((select auth.uid()) = id);
 
 -- Authenticated users may only access their own rows because of the existing RLS policies.
 grant select, insert, update, delete on table
