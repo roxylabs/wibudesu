@@ -41,3 +41,18 @@
 .admin-upload-card .form-message.error{color:#ffaaaa}
 .admin-upload-card .form-message.success{color:#9ce2bd}
 .primary-button:hover:not(:disabled){filter:brightness(1.06)}
+
+
+/* Admin genre manager and hosted video uploader */
+.genre-manager .genre-create-row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:9px;margin:14px 0}
+.genre-manager .genre-create-row input,.copy-url-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;background:#111519;color:var(--text);padding:12px}
+.genre-manager .genre-create-row .primary-button{width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:6px}
+.genre-manager .genre-chip{display:inline-flex;align-items:center;gap:8px}
+.genre-manager .genre-chip button{display:grid;place-items:center;border:0;background:transparent;color:#ffaaaa;padding:2px}
+.upload-progress{margin:14px 0;display:grid;gap:8px}
+.upload-progress>div{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.upload-progress progress{width:100%;height:8px;accent-color:var(--accent)}
+.copy-url-row{display:flex;align-items:center;gap:8px}
+.copy-url-row .secondary-button{width:auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px}
+.mux-uploader .form-message{display:block}
+@media(max-width:480px){.genre-manager .genre-create-row{grid-template-columns:minmax(0,1fr) 105px}.copy-url-row{align-items:stretch}.copy-url-row .secondary-button{padding:10px}}
