@@ -68,7 +68,7 @@ export default function AnimeUploadForm(){
    if(selectedGenres.length===0)throw new Error('Pilih minimal satu genre.');
    if(episodeNumber&&!Number.isFinite(Number(episodeNumber)))throw new Error('Nomor episode tidak valid.');
    if(episodeNumber&&Number(episodeNumber)<=0)throw new Error('Nomor episode harus lebih dari 0.');
-   if(episodeUrl&&!/^https:\\/\\//i.test(episodeUrl))throw new Error('URL video harus menggunakan HTTPS.');
+   if(episodeUrl&&!episodeUrl.toLowerCase().startsWith('https://'))throw new Error('URL video harus menggunakan HTTPS.');
 
    setMessage('Menyimpan data anime...');
    const {data:anime,error:animeError}=await supabase.from('anime').insert({
