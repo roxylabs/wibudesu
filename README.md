@@ -38,7 +38,7 @@ Roles: `free` = Wibu Biasa, `premium` = Wibu Sepuh, `admin` = Wibu Nolep, `owner
 - `/history` signed-in user's watch history
 - `/profile` account and watch statistics
 - `/login` and `/register` Supabase Auth
-- `/admin` protected staff upload form for anime, poster, and first episode
+- `/admin` protected staff studio for anime uploads, genre management, and episode video hosting via Mux
 
 ## Security and media notes
 
@@ -51,3 +51,15 @@ Roles: `free` = Wibu Biasa, `premium` = Wibu Sepuh, `admin` = Wibu Nolep, `owner
 ## UI
 
 Responsive graphite/dark interface, restrained blue accent, system sans-serif typography, and one mobile bottom navigation (no duplicate hamburger menu).
+
+
+## Admin Studio: genres and video uploads
+
+- Admin/Owner can add and remove genres from `/admin`; the genre picker in the anime form uses the same Supabase `genres` table.
+- Admin/Owner can upload an authorized video file directly to Mux from the Admin Studio. When processing finishes, copy the generated HLS URL into the episode's `URL video episode` field in the anime form.
+- Configure `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, and `NEXT_PUBLIC_SITE_URL` in Vercel Project Settings → Environment Variables. Never expose Mux credentials with a `NEXT_PUBLIC_` prefix.
+- Create a Mux API token with video upload/read permissions. The Mux upload endpoint is protected by Supabase Auth and the database `admin`/`owner` role check.
+- The uploader currently accepts MP4, MOV, MKV, and WebM files up to 500 MB per upload. Mux processes the video and returns an HLS playback URL; paste that URL into the episode form.
+- Mux's free plan is limited (currently up to 10 stored videos and 100,000 delivered minutes per month); review the provider's current pricing before relying on it for a public catalog.
+- Public HLS playback URLs are accessible to anyone who has the URL. Do not use this public-upload flow for private or premium-only video. Signed playback and entitlement checks must be implemented before premium video is published.
+- Upload only videos you own or are authorized to distribute. A hosting provider does not grant streaming or distribution rights.
