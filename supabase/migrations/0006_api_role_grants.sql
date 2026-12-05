@@ -1,7 +1,7 @@
 -- WIBUDESU migration 0006: explicit API role grants and private profile access.
 -- Fixes PostgREST "permission denied for table ..." errors.
 -- Existing RLS policies remain the authorization boundary for all other tables.
--- Safe to run more than once.
+-- Safe to run more than.
 
 begin;
 
