@@ -63,3 +63,8 @@ Responsive graphite/dark interface, restrained blue accent, system sans-serif ty
 - Mux's free plan is limited (currently up to 10 stored videos and 100,000 delivered minutes per month); review the provider's current pricing before relying on it for a public catalog.
 - Public HLS playback URLs are accessible to anyone who has the URL. Do not use this public-upload flow for private or premium-only video. Signed playback and entitlement checks must be implemented before premium video is published.
 - Upload only videos you own or are authorized to distribute. A hosting provider does not grant streaming or distribution rights.
+
+
+## Vercel deployment
+
+Connect this repository to the Vercel project through **Project Settings → Git** and set `main` as the Production Branch. Once the Git integration is active, each new commit pushed to `main` should trigger a Production Deployment. If a push does not appear in Deployments, check the repository connection and the Vercel GitHub App access for this repository.
